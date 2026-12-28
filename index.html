@@ -190,6 +190,17 @@ main{padding:2px 16px calc(96px + env(safe-area-inset-bottom))}
 .empty .e{font-size:38px;display:block;margin-bottom:10px}
 .empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
 .empty p{margin:0;font-size:13px;line-height:1.6}
+/* category manager */
+.catlist{margin-top:2px}
+.catline{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.catline:last-child{border-bottom:0}
+.catline .ce{width:34px;height:34px;border-radius:11px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.catline .cn{font-size:14px;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catline .rm{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;flex:none;line-height:1}
+.catline .rm:active{color:var(--out);border-color:rgba(226,88,60,.45)}
+.emoji-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:2px 0 10px}
+.emo{aspect-ratio:1/1;border-radius:13px;border:1.5px solid var(--line);background:var(--card);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-family:inherit}
+.emo.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 2px rgba(15,157,132,.14)}
 /* tabs */
 #tabs{
   position:fixed;bottom:0;left:0;right:0;z-index:30;max-width:520px;margin:0 auto;
@@ -216,34 +227,34 @@ main{padding:2px 16px calc(96px + env(safe-area-inset-bottom))}
 .seg button.on.out{color:var(--out)}
 .seg button.on.in{color:var(--in)}
 .sheet-body{flex:1;overflow-y:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch}
-.amt{text-align:center;padding:8px 16px 10px}
-.amt b{font-size:44px;font-weight:800;letter-spacing:-1.4px;line-height:1.2}
+.amt{text-align:center;padding:2px 16px 8px}
+.amt b{font-size:38px;font-weight:800;letter-spacing:-1.2px;line-height:1.2}
 .amt b.dim{color:var(--muted);opacity:.5}
-.amt span{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:-2px}
+.amt span{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:-1px}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 16px 10px}
 .cat{
   border:1.5px solid var(--line);background:var(--card);border-radius:15px;
-  padding:9px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;
-  font-family:inherit;font-size:11.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:.12s;
+  padding:6px 3px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-family:inherit;font-size:11px;font-weight:700;color:var(--ink);cursor:pointer;transition:.12s;line-height:1.25;
 }
-.cat .e{font-size:19px;line-height:1.15}
+.cat .e{font-size:17px;line-height:1.1}
 .cat:active{transform:scale(.96)}
 .cat.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 2px rgba(15,157,132,.12)}
 .extras{padding:4px 16px 10px;display:flex;gap:8px}
 .extras input[type=text]{
-  flex:1;min-width:0;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);
+  flex:1;min-width:0;height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);
   font-family:inherit;font-size:14px;color:var(--ink);padding:0 13px;outline:none;
 }
 .extras input[type=text]:focus{border-color:var(--brand)}
-.datechip{display:flex;align-items:center;gap:6px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 11px;font-size:12px;font-weight:700;white-space:nowrap;position:relative;overflow:hidden;flex:none}
+.datechip{display:flex;align-items:center;gap:6px;height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 11px;font-size:12px;font-weight:700;white-space:nowrap;position:relative;overflow:hidden;flex:none}
 .datechip svg{width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2}
 .datechip input{position:absolute;inset:0;opacity:0;width:100%;height:100%;border:0;padding:0}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px}
-.pad button{height:54px;border:0;border-radius:16px;background:var(--card);box-shadow:var(--shadow-sm);font-family:inherit;font-size:23px;font-weight:700;color:var(--ink);cursor:pointer;transition:transform .08s}
+.pad button{height:52px;border:0;border-radius:16px;background:var(--card);box-shadow:var(--shadow-sm);font-family:inherit;font-size:23px;font-weight:700;color:var(--ink);cursor:pointer;transition:transform .08s}
 .pad button:active{transform:scale(.95);background:var(--brand-soft)}
 .pad button svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sheet-foot{padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg)}
-.sheet-foot .btn{height:58px;font-size:17px}
+.sheet-foot .btn{height:56px;font-size:17px}
 /* toast */
 #toast{
   position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
@@ -281,6 +292,7 @@ main{padding:2px 16px calc(96px + env(safe-area-inset-bottom))}
 
 <div id="sheet" class="sheet hide" aria-hidden="true"></div>
 <div id="settings" class="sheet hide" aria-hidden="true"></div>
+<div id="newcat" class="sheet hide" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="importFile" accept="application/json,.json" class="hide">
 
@@ -299,6 +311,8 @@ var CATS = {
     {id:'home',      name:'بيت',      emoji:'🏠', color:'#4fb3a6'},
     {id:'health',    name:'صحة',      emoji:'💊', color:'#e26d5c'},
     {id:'fun',       name:'ترفيه',    emoji:'🎬', color:'#6fbf73'},
+    {id:'smoke',     name:'سجاير',    emoji:'🚬', color:'#8d99ae'},
+    {id:'cafe',      name:'كافيه',    emoji:'☕', color:'#b08968'},
     {id:'other',     name:'أخرى',     emoji:'✨', color:'#9aa5a0'}
   ],
   in: [
@@ -308,12 +322,23 @@ var CATS = {
     {id:'other-in',  name:'أخرى',     emoji:'✨', color:'#9aa5a0'}
   ]
 };
+var PALETTE = ['#ef8354','#5b8def','#8e7cc3','#e0a458','#d977a8','#4fb3a6','#e26d5c','#6fbf73','#c084fc','#38bdf8','#f472b6','#9aa5a0'];
+var EMOJIS = ['\u{1F6AC}','\u2615','\u{1F354}','\u{1F355}','\u{1F958}','\u{1F36B}','\u{1F37A}','\u{1F6D2}','\u{1F68C}','\u{1F695}','\u26FD','\u{1F17F}\uFE0F','\u{1F3E0}','\u{1F4A1}','\u{1F4F1}','\u{1F9FE}','\u{1F4BC}','\u{1F3A8}','\u{1F48A}','\u{1F3E5}','\u{1F487}','\u{1F9F4}','\u{1F455}','\u{1F45F}','\u{1F3AC}','\u{1F3AE}','\u{1F3B5}','\u{1F381}','\u2708\uFE0F','\u{1F3CB}\uFE0F','\u{1F4DA}','\u{1F431}','\u{1F9F8}','\u{1F9F9}','\u{1F6E0}\uFE0F','\u{1F4B3}','\u{1FA99}','\u{1F37C}','\u2728'];
 var BY_ID = {};
-CATS.out.concat(CATS.in).forEach(function(c){ BY_ID[c.id] = c; });
+function rebuildIndex(){
+  BY_ID = {};
+  CATS.out.concat(CATS.in).forEach(function(c){ BY_ID[c.id] = c; });
+  (S.custom || []).forEach(function(c){ BY_ID[c.id] = c; });
+}
+function visibleCats(type){
+  var base = (type === 'in' ? CATS.in : CATS.out).slice();
+  var extra = (S.custom || []).filter(function(c){ return (c.type || 'out') === type; });
+  return base.concat(extra).filter(function(c){ return (S.hidden || []).indexOf(c.id) < 0; });
+}
 var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var WD = ['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
 var KEY = 'hashoosh.v1';
-var S = {txs:[], goal:0, lastCat:{out:'food', in:'free'}};
+var S = {txs:[], goal:0, lastCat:{out:'food', in:'free'}, custom:[], hidden:[]};
 var state = {view:'home', mk:''};
 
 /* ================= storage ================= */
@@ -323,10 +348,17 @@ function load(){
     if(!raw) return;
     var o = JSON.parse(raw);
     if(o && Array.isArray(o.txs)){
+      S.custom = (Array.isArray(o.custom) ? o.custom : []).filter(function(c){
+        return c && typeof c.id === 'string' && typeof c.name === 'string' && c.name.trim();
+      }).map(function(c){
+        return {id:c.id, type:(c.type === 'in' ? 'in' : 'out'), name:String(c.name).slice(0,18), emoji:c.emoji || '\u2728', color:c.color || PALETTE[0]};
+      });
+      S.hidden = (Array.isArray(o.hidden) ? o.hidden : []).filter(function(x){ return typeof x === 'string'; });
+      rebuildIndex();
       S.txs = o.txs.filter(function(t){
         return t && typeof t.a === 'number' && t.a > 0 && typeof t.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.d) && (t.t === 'in' || t.t === 'out');
       }).map(function(t){
-        return {id:t.id || uid(), t:t.t, a:Math.round(t.a*100)/100, c:BY_ID[t.c] ? t.c : (t.t==='in'?'other-in':'other'), n:(t.n||'').toString().slice(0,80), d:t.d, ts:t.ts || Date.now()};
+        return {id:t.id || uid(), t:t.t, a:Math.round(t.a*100)/100, c:(typeof t.c === 'string' && t.c) ? t.c : (t.t==='in'?'other-in':'other'), n:(t.n||'').toString().slice(0,80), d:t.d, ts:t.ts || Date.now()};
       });
       S.goal = Math.max(0, Number(o.goal) || 0);
       if(o.lastCat && o.lastCat.out) S.lastCat.out = BY_ID[o.lastCat.out] ? o.lastCat.out : 'food';
@@ -862,7 +894,9 @@ function openAdd(type, tx){
   if(tx){
     draft = {id:tx.id, t:tx.t, a:String(tx.a % 1 === 0 ? tx.a : tx.a.toFixed(2)), c:tx.c, n:tx.n || '', d:tx.d};
   } else {
-    draft = {id:null, t:type || 'out', a:'', c:S.lastCat[type || 'out'] || (type === 'in' ? 'free' : 'food'), n:'', d:todayISO()};
+    var ty0 = type || 'out', list0 = visibleCats(ty0), last0 = S.lastCat[ty0], has0 = false;
+    for(var q0 = 0; q0 < list0.length; q0++) if(list0[q0].id === last0) has0 = true;
+    draft = {id:null, t:ty0, a:'', c:has0 ? last0 : (list0[0] ? list0[0].id : (ty0 === 'in' ? 'free' : 'other')), n:'', d:todayISO()};
   }
   renderSheet();
   var sh = $('#sheet');
@@ -880,7 +914,7 @@ function closeSheet(){
 }
 
 function renderSheet(){
-  var d = draft, isIn = d.t === 'in', cats = CATS[d.t];
+  var d = draft, isIn = d.t === 'in', cats = visibleCats(d.t);
   var h = '';
   h += '<div class="sheet-head">' +
        '<button class="x" data-act="closeSheet" aria-label="إغلاق">' + SVG_X + '</button>' +
@@ -973,10 +1007,113 @@ function delTx(){
 }
 
 /* ================= settings ================= */
+/* ================= categories ================= */
+var newCat = {name:'', emoji:'\u{1F6AC}'};
+
+function openCatSheet(){
+  newCat = {name:'', emoji:'\u{1F6AC}'};
+  renderCatSheet();
+  var el = $('#newcat');
+  el.classList.remove('hide');
+  el.setAttribute('aria-hidden', 'false');
+}
+function closeCatSheet(){
+  var el = $('#newcat');
+  el.classList.add('hide');
+  el.setAttribute('aria-hidden', 'true');
+}
+function renderCatSheet(){
+  var h = '';
+  h += '<div class="sheet-head"><button class="x" data-act="closeCat" aria-label="إغلاق">' + SVG_X + '</button><b>تصنيف جديد</b></div>';
+  h += '<div class="sheet-body" style="padding:4px 16px 12px">';
+  h += '<div class="field" style="margin-top:4px"><input id="newCatName" type="text" maxlength="18" placeholder="اسم التصنيف (مثلاً سجاير)" value="' + escAttr(newCat.name) + '" autocomplete="off"></div>';
+  h += '<div class="tiny muted" style="margin:18px 0 8px">اختار أيقونة للتصنيف</div>';
+  h += '<div class="emoji-grid">' + EMOJIS.map(function(e){
+        return '<button class="emo ' + (e === newCat.emoji ? 'on' : '') + '" data-act="pickEmoji" data-emoji="' + e + '">' + e + '</button>';
+      }).join('') + '</div>';
+  h += '<div class="tiny muted">التصنيف الجديد هيبقى زي أي تصنيف أصلي: بيظهر في الإضافة والتحليل والنصايح.</div>';
+  h += '</div>';
+  h += '<div class="sheet-foot"><button class="btn" data-act="saveCat">احفظ التصنيف</button></div>';
+  var el = $('#newcat');
+  el.innerHTML = h;
+  var inp = $('#newCatName');
+  if(inp){
+    inp.addEventListener('input', function(){ newCat.name = this.value; });
+    inp.addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); saveCat(); } });
+  }
+}
+function pickEmoji(e){
+  newCat.emoji = e;
+  var els = document.querySelectorAll('#newcat .emo');
+  for(var i = 0; i < els.length; i++) els[i].classList.toggle('on', els[i].getAttribute('data-emoji') === e);
+}
+function saveCat(){
+  var name = (newCat.name || '').trim().replace(/\s+/g, ' ');
+  if(!name){ toast('اكتب اسم التصنيف الأول'); return; }
+  if(name.length > 18) name = name.slice(0, 18);
+  var dup = false;
+  visibleCats('out').forEach(function(c){ if(c.name.trim() === name) dup = true; });
+  if(dup){ toast('فيه تصنيف بنفس الاسم بالفعل'); return; }
+  var id = 'c' + Date.now().toString(36);
+  S.custom.push({id:id, type:'out', name:name, emoji:newCat.emoji || '\u2728', color:PALETTE[S.custom.length % PALETTE.length]});
+  rebuildIndex();
+  save();
+  closeCatSheet();
+  openSettings();
+  render();
+  toast('تمت إضافة «' + name + '»');
+}
+function delCat(id){
+  var c = BY_ID[id];
+  if(!c) return;
+  var vis = visibleCats('out');
+  if(vis.length <= 1){ toast('لازم يفضل تصنيف واحد على الأقل'); return; }
+  var used = false;
+  for(var i = 0; i < S.txs.length; i++) if(S.txs[i].c === id) used = true;
+  var isDefault = false;
+  for(var j = 0; j < CATS.out.length; j++) if(CATS.out[j].id === id) isDefault = true;
+  if(!confirm('تحذف تصنيف «' + c.name + '»؟' + (used ? '\nالحركات القديمة هتفضل معروضة باسمه.' : ''))) return;
+  if(used || isDefault){
+    if(S.hidden.indexOf(id) < 0) S.hidden.push(id);
+  } else {
+    S.custom = S.custom.filter(function(x){ return x.id !== id; });
+    S.hidden = S.hidden.filter(function(x){ return x !== id; });
+  }
+  if(S.lastCat.out === id){
+    var left = visibleCats('out');
+    S.lastCat.out = left.length ? left[0].id : 'other';
+  }
+  rebuildIndex();
+  save();
+  openSettings();
+  render();
+  toast('تم حذف «' + c.name + '»');
+}
+function restoreCats(){
+  S.hidden = [];
+  rebuildIndex();
+  save();
+  openSettings();
+  render();
+  toast('رجّعت كل التصنيفات');
+}
+
 function openSettings(){
   var h = '';
   h += '<div class="sheet-head"><button class="x" data-act="closeSettings" aria-label="إغلاق">' + SVG_X + '</button><b>الإعدادات</b></div>';
   h += '<div class="sheet-body" style="padding:6px 16px 20px">';
+  h += '<div class="card"><h3>تصنيفات المصاريف <button class="link" data-act="newcat">+ ضيف تصنيف</button></h3>';
+  h += '<div class="catlist">';
+  visibleCats('out').forEach(function(c){
+    h += '<div class="catline"><span class="ce">' + c.emoji + '</span><span class="cn">' + esc(c.name) + '</span>' +
+         '<button class="rm" data-act="delCat" data-cat="' + c.id + '" aria-label="احذف ' + escAttr(c.name) + '">✕</button></div>';
+  });
+  h += '</div>';
+  if((S.hidden || []).length){
+    h += '<button class="btn ghost sm" style="margin-top:10px" data-act="restoreCats">رجّع التصنيفات المحذوفة (' + S.hidden.length + ')</button>';
+  }
+  h += '<div class="tiny muted" style="margin-top:10px">لو شلت تصنيف، الحركات القديمة بتفضل معروضة باسمه في السجل والتحليل.</div>';
+  h += '</div>';
   h += '<div class="card"><h3>نسخة احتياطية</h3>' +
        '<div class="tiny muted" style="margin-bottom:12px">كل بياناتك على تليفونك. صدّر ملف واحفظه في أي مكان، وارجعه وقت ما تحب.</div>' +
        '<button class="btn ghost sm" data-act="export">⬇️ صدّر البيانات (JSON)</button>' +
@@ -988,7 +1125,7 @@ function openSettings(){
   h += '<div class="card"><h3>عن التطبيق</h3><div class="tiny muted" style="line-height:1.7">' +
        'حشوش: تطبيق بسيط يحسبلك فلوسك رايحة فين ويشجعك تحوّش.<br>' +
        'كل البيانات محفوظة على تليفونك بس. مفيش حساب، مفيش إعلانات، مفيش أي بيانات بتطلع من الجهاز.' +
-       '</div><div class="tiny muted" style="margin-top:10px">الإصدار 1.0</div></div>';
+       '</div><div class="tiny muted" style="margin-top:10px">الإصدار 1.1</div></div>';
   h += '<button class="btn danger sm" data-act="clear">امسح كل البيانات</button>';
   h += '</div>';
   var el = $('#settings');
@@ -1005,7 +1142,7 @@ function closeSettings(){
 }
 
 function exportData(){
-  var payload = {app:'hashoosh', version:1, exported_at:new Date().toISOString(), goal:S.goal, txs:S.txs};
+  var payload = {app:'hashoosh', version:2, exported_at:new Date().toISOString(), goal:S.goal, txs:S.txs, custom:S.custom, hidden:S.hidden};
   var blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
@@ -1028,7 +1165,7 @@ function importFile(file){
       if(!good.length && o.txs.length) throw new Error('bad');
       if(!confirm('هستبدل بياناتك الحالية بالنسخة دي (' + good.length + ' حركة). نكمل؟')) return;
       localStorage.setItem(KEY, JSON.stringify(o));
-      S = {txs:[], goal:0, lastCat:{out:'food', in:'free'}};
+      S = {txs:[], goal:0, lastCat:{out:'food', in:'free'}, custom:[], hidden:[]};
       load();
       save();
       closeSettings();
@@ -1044,7 +1181,7 @@ function importFile(file){
 
 function clearAll(){
   if(!confirm('هتمسح كل الحركات والهدف من على الجهاز. متأكد؟')) return;
-  S = {txs:[], goal:0, lastCat:{out:'food', in:'free'}};
+  S = {txs:[], goal:0, lastCat:{out:'food', in:'free'}, custom:[], hidden:[]};
   localStorage.removeItem(KEY);
   save();
   closeSettings();
@@ -1080,7 +1217,13 @@ document.addEventListener('click', function(e){
   else if(act === 'closeSheet'){ closeSheet(); }
   else if(act === 'setType'){
     var ty = b.getAttribute('data-type');
-    if(draft && draft.t !== ty){ draft.t = ty; draft.c = S.lastCat[ty] || (ty === 'in' ? 'free' : 'food'); renderSheet(); }
+    if(draft && draft.t !== ty){
+      var l1 = visibleCats(ty), c1 = S.lastCat[ty], ok1 = false;
+      for(var q1 = 0; q1 < l1.length; q1++) if(l1[q1].id === c1) ok1 = true;
+      draft.t = ty;
+      draft.c = ok1 ? c1 : (l1[0] ? l1[0].id : (ty === 'in' ? 'free' : 'other'));
+      renderSheet();
+    }
   }
   else if(act === 'setCat'){
     if(!draft) return;
@@ -1091,6 +1234,12 @@ document.addEventListener('click', function(e){
   else if(act === 'key'){ key(b.getAttribute('data-k')); }
   else if(act === 'saveTx'){ saveTx(); }
   else if(act === 'deleteTx'){ delTx(); }
+  else if(act === 'newcat'){ openCatSheet(); }
+  else if(act === 'closeCat'){ closeCatSheet(); }
+  else if(act === 'pickEmoji'){ pickEmoji(b.getAttribute('data-emoji')); }
+  else if(act === 'saveCat'){ saveCat(); }
+  else if(act === 'delCat'){ delCat(b.getAttribute('data-cat')); }
+  else if(act === 'restoreCats'){ restoreCats(); }
   else if(act === 'settings'){ openSettings(); }
   else if(act === 'closeSettings'){ closeSettings(); }
   else if(act === 'export'){ exportData(); }
@@ -1101,7 +1250,8 @@ document.addEventListener('click', function(e){
 
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape'){
-    if(!$('#sheet').classList.contains('hide')) closeSheet();
+    if(!$('#newcat').classList.contains('hide')) closeCatSheet();
+    else if(!$('#sheet').classList.contains('hide')) closeSheet();
     else if(!$('#settings').classList.contains('hide')) closeSettings();
   }
 });
@@ -1114,6 +1264,7 @@ $('#importFile').addEventListener('change', function(){
 
 /* ================= boot ================= */
 load();
+rebuildIndex();
 state.mk = curMonth();
 render();
 
